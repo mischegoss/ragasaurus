@@ -17,13 +17,13 @@ Ragasaurus follows responsible AI practices by ensuring humans remain in control
 - **Pull Request Workflow**: All changes are proposed via GitHub PRs, requiring human review and approval before any documentation is modified
 - **Collaborative Enhancement**: AI does the heavy lifting of research and analysis, while humans make the final decisions
 
-### Proven Performance
+### Results from one test run
 
-- **90/100 RAG Score** - Excellent retrieval optimization
-- **100% Success Rate** - Reliable processing across all document types
-- **56 Agent Collaborations** - Multi-agent coordination in action
-- **Real-time Web Research** - Finds 13+ authoritative sources per document
-- **Human-Approved Changes** - Every enhancement goes through review process
+- **14 files** went through all four agents, for 56 agent runs
+- **13+ web sources** checked per document
+- **90/100 average RAG score.** The AI gives this score to its own work, so it isn't a measure of search results
+
+Ragasaurus is a hackathon prototype. It hasn't been used in production.
 
 ## The 4-Agent System
 
@@ -33,7 +33,6 @@ _Content Analysis Specialist_
 
 - Extracts and optimizes keywords
 - Generates compelling descriptions
-- Creates search-friendly titles
 - Adds semantic metadata
 
 ### 2. **Topic Taxonomy Agent**
@@ -139,7 +138,7 @@ Ragasaurus implements responsible AI practices through a collaborative workflow:
 
 - 4 specialized agents analyze your documentation
 - Research agents conduct web searches and validate information
-- All findings are logged with sources and confidence scores
+- All findings are logged, with the number of sources checked
 
 ### **2. Research Logs Generation**
 
@@ -149,9 +148,9 @@ Research Agent Findings:
 Document: authentication.md
 Sources Found: 13 authoritative references
 Suggested Additions:
-  - OAuth 2.1 security updates (confidence: 95%)
-  - PKCE implementation best practices (confidence: 90%)
-  - JWT expiration recommendations (confidence: 85%)
+  - OAuth 2.1 security updates
+  - PKCE implementation best practices
+  - JWT expiration recommendations
 
 Human Decision Points:
   [ ] Add OAuth 2.1 security section
@@ -235,7 +234,7 @@ This document explains setup.
 
 ```markdown
 ---
-title: 'Comprehensive Setup Guide: Environment Configuration & Best Practices'
+title: Basic Setup
 description: 'Complete guide to configuring your development environment with security best practices, performance optimization, and troubleshooting tips.'
 keywords:
   - setup
@@ -320,7 +319,7 @@ github: {
 1. **Document Discovery**: Scans your docs directory for markdown files
 2. **AI Agent Coordination**: Runs 4 specialized AI agents in sequence
 3. **Research & Analysis**: Agents conduct web research and validate information
-4. **Research Logs**: Generates detailed findings with sources and confidence scores
+4. **Research Logs**: Writes a report of what to check in each document
 5. **Content Enhancement**: AI proposes specific improvements with justifications
 6. **Pull Request Creation**: Creates GitHub PR with all proposed changes
 7. **Human Review**: Humans examine research, review changes, and decide what to approve
@@ -328,30 +327,6 @@ github: {
 9. **RAG Optimization**: Approved enhancements optimize content for search and retrieval
 
 **Result**: Collaborative AI-human workflow that enhances documentation quality while maintaining human control.
-
-## Performance Metrics
-
-Real metrics from production usage:
-
-```
-
-# ENHANCEMENT RESULTS:
-
-Total files processed: 14
-Successfully enhanced: 14 (100%)
-Average RAG score: 90/100
-Agent collaborations: 56
-Collaboration effectiveness: 100%
-Web research sources: 13+ per document
-Average processing time: 2.1s per file
-
-AGENT PERFORMANCE:
-seo-metadata-generator-agent: 100% success
-topic-taxonomy-agent: 100% success
-document-chunking-optimizer-agent: 100% success
-content-research-agent: 100% success
-
-````
 
 ## Troubleshooting
 
