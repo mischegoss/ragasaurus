@@ -62,13 +62,11 @@ _Research & Validation Specialist_
 - Adds industry best practices
 - Enriches content with authoritative sources
 
-## Installation
+## Availability
 
-Ragasaurus isn't on the npm registry yet, so install it from GitHub:
+Ragasaurus isn't available on npm. I took the package down on purpose, because this is a hackathon prototype and it isn't meant to be installed on a real docs site. The code is here so you can see how it works.
 
-```bash
-npm install github:mischegoss/ragasaurus
-```
+The setup steps below are kept for reference.
 
 ## Setup
 
