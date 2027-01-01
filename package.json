@@ -12,8 +12,8 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "prepublishOnly": "npm run build",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "prepare": "npm run build",
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
@@ -45,6 +45,7 @@
     "kaibanjs": "^0.21.1"
   },
   "devDependencies": {
+    "@docusaurus/types": "^3.10.2",
     "@types/fs-extra": "^11.0.4",
     "@types/node": "^20.19.2",
     "typescript": "^5.8.3"

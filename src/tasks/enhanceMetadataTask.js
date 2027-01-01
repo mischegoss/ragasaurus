@@ -1,3 +1,18 @@
+// The front matter fields the SEO and Taxonomy agents report adding
+const METADATA_FIELDS = [
+  'description',
+  'keywords',
+  'focusKeyword',
+  'searchKeywords',
+  'searchIntent',
+  'topics',
+  'difficulty',
+  'audience',
+  'prerequisites',
+  'contentType',
+  'domainArea',
+]
+
 class EnhanceMetadataTask {
   constructor() {
     this.description = `Coordinate multiple specialized agents in sequence for optimal collaboration:
@@ -192,6 +207,12 @@ class EnhanceMetadataTask {
           console.log(`      ✂️ Content restructured by ${agent.name}`)
         }
 
+        // Write the agent's metadata into the file, so the PR contains what it lists
+        newContent = this.addMissingMetadata(
+          newContent,
+          result.enhancedMetadata,
+        )
+
         // Track content evolution
         if (newContent !== currentContent) {
           contentEvolution.push({
@@ -259,6 +280,27 @@ class EnhanceMetadataTask {
       totalProcessingTime,
       sequentialProcessing: true,
     }
+  }
+
+  /**
+   * Add the metadata an agent suggests to the document's front matter.
+   *
+   * Only fields the agents report as "Added ..." are written, and only when the
+   * author hasn't already filled them in. Scores stay in the PR description.
+   */
+  addMissingMetadata(content, metadata) {
+    const matter = require('gray-matter')
+    const parsed = matter(content)
+    const added = {}
+
+    for (const field of METADATA_FIELDS) {
+      if (!parsed.data[field] && metadata && metadata[field]) {
+        added[field] = metadata[field]
+      }
+    }
+
+    if (Object.keys(added).length === 0) return content
+    return matter.stringify(parsed.content, { ...parsed.data, ...added })
   }
 
   /**

@@ -65,8 +65,10 @@ _Research & Validation Specialist_
 
 ## Installation
 
+Ragasaurus isn't on the npm registry yet, so install it from GitHub:
+
 ```bash
-npm install ragasaurus
+npm install github:mischegoss/ragasaurus
 ```
 
 ## Setup
